@@ -93,15 +93,20 @@ class ToDoModel:
         cur.execute(query,(title, description, due_date))
         self.conn.commit()
         
-    def sql_delete(self,ID):
-        print("Inside sql_delete",ID)
-        print("Type",type(ID))
-        query='''UPDATE "Todo" SET _is_deleted=1 where id=%s'''
-        print("Query",query)
-        cur = self.conn.cursor()
-        cur.execute(query,ID)
-        self.conn.commit()  
+    def sql_delete(self, ID):
+        print("Inside sql_delete", ID)
+        print("Type", type(ID))
 
+        query = '''UPDATE "Todo" SET _is_deleted=%s WHERE id=%s'''
+        print("Query", query)
+
+        cur = self.conn.cursor()
+        cur.execute(query, (True, ID))  # Use True for boolean
+        self.conn.commit()
+        print("Record marked as deleted successfully.")
+
+  
+                         
     def sql_edit(self,var):
         # Validate and format the date
         title, description, due_date, old_id = var
